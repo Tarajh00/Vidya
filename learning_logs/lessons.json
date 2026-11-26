@@ -1,0 +1,451 @@
+[
+  {
+    "id": "USrY0JspDEg",
+    "topic": "Diode circuits",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "diode",
+      "rectifier",
+      "pn junction",
+      "diodes"
+    ]
+  },
+  {
+    "id": "-VwPSDQmdjM",
+    "topic": "Bipolar junction transistors",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "bjt",
+      "bipolar junction transistor",
+      "transistors"
+    ]
+  },
+  {
+    "id": "l9LBIy9Ioxo",
+    "topic": "MOSFET circuits",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "mosfet",
+      "mosfets"
+    ]
+  },
+  {
+    "id": "yXJADXuWtlI",
+    "topic": "Differential amplifiers",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "differential amplifier",
+      "differential amplifiers",
+      "cmrr",
+      "multi stage"
+    ]
+  },
+  {
+    "id": "uyOfonR_rEw",
+    "topic": "Linear op-amp applications",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "non inverting",
+      "linear applications",
+      "op amp",
+      "operational amplifier",
+      "analog electronics",
+      "analog electronic circuits"
+    ]
+  },
+  {
+    "id": "5-ohKRWeod4",
+    "topic": "Schmitt triggers",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "schmitt",
+      "non linear applications",
+      "nonlinear applications",
+      "hysteresis"
+    ]
+  },
+  {
+    "id": "A4g9Yj7qqd0",
+    "topic": "Sequences and series",
+    "channel": "Dr.Gajendra Purohit",
+    "language": "Hindi / English",
+    "aliases": [
+      "series",
+      "sequences",
+      "convergence",
+      "engineering mathematics"
+    ]
+  },
+  {
+    "id": "db7d_a0wiUg",
+    "topic": "Double integration",
+    "channel": "Dr. Gajendra Purohit",
+    "language": "Hindi",
+    "aliases": [
+      "integration",
+      "integrals",
+      "double integral"
+    ]
+  },
+  {
+    "id": "eTp5wq-cSXY",
+    "topic": "Partial derivatives",
+    "channel": "Dr.Gajendra Purohit",
+    "language": "Hindi",
+    "aliases": [
+      "partial differentiation",
+      "partial derivatives",
+      "partial derivative",
+      "chain rule"
+    ]
+  },
+  {
+    "id": "jyD3uKKxI0g",
+    "topic": "First-order differential equations",
+    "channel": "Dr.Gajendra Purohit",
+    "language": "Hindi",
+    "aliases": [
+      "first order",
+      "linear differential equation"
+    ]
+  },
+  {
+    "id": "tHqx1qxA8q4",
+    "topic": "Higher-order differential equations",
+    "channel": "Dr.Gajendra Purohit",
+    "language": "Hindi",
+    "aliases": [
+      "higher order",
+      "higher orders",
+      "complementary function",
+      "particular integral"
+    ]
+  },
+  {
+    "id": "Hdi1S52bhNg",
+    "topic": "Technical writing and editing",
+    "channel": "IIT Roorkee July 2018",
+    "language": "English",
+    "aliases": [
+      "technical writing",
+      "editing",
+      "grammar",
+      "effective writing",
+      "technical communication"
+    ]
+  },
+  {
+    "id": "M0jkrPkUbTg",
+    "topic": "Presentations and public speaking",
+    "channel": "IIT Madras - B.S. Degree Programme",
+    "language": "English",
+    "aliases": [
+      "presentations",
+      "presentation",
+      "public speaking",
+      "oral communication"
+    ]
+  },
+  {
+    "id": "Xp2PVO3do34",
+    "topic": "Report writing",
+    "channel": "nptelhrd",
+    "language": "English",
+    "aliases": [
+      "report writing",
+      "reports",
+      "formal reports",
+      "report"
+    ]
+  },
+  {
+    "id": "9TlHvipP5yA",
+    "topic": "Time complexity",
+    "channel": "Abdul Bari",
+    "language": "English",
+    "aliases": [
+      "time complexity",
+      "complexity analysis",
+      "big o",
+      "asymptotic",
+      "data structures",
+      "dsa"
+    ]
+  },
+  {
+    "id": "mMcAxX4PCJU",
+    "topic": "Arrays",
+    "channel": "Jenny's Lectures CS IT",
+    "language": "English",
+    "aliases": [
+      "arrays",
+      "array"
+    ]
+  },
+  {
+    "id": "Y3Ckd3OW0_g",
+    "topic": "Linked lists",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "linked list",
+      "linked lists"
+    ]
+  },
+  {
+    "id": "_6COl6V6mng",
+    "topic": "Stacks",
+    "channel": "CodeHelp - by Babbar",
+    "language": "Hindi",
+    "aliases": [
+      "stack",
+      "stacks"
+    ]
+  },
+  {
+    "id": "zp6pBNbUB2U",
+    "topic": "Queues",
+    "channel": "Jenny's Lectures CS IT",
+    "language": "English",
+    "aliases": [
+      "queue",
+      "queues"
+    ]
+  },
+  {
+    "id": "sXABdGalFNg",
+    "topic": "Binary search trees",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "binary search tree",
+      "bst",
+      "trees",
+      "binary trees"
+    ]
+  },
+  {
+    "id": "vEZ3-bdPdUQ",
+    "topic": "AVL rotations",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "avl",
+      "avl trees",
+      "rotations"
+    ]
+  },
+  {
+    "id": "BwUvgG29fPc",
+    "topic": "B-trees and B+ trees",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "b tree",
+      "b trees",
+      "b+ tree",
+      "b+ trees"
+    ]
+  },
+  {
+    "id": "W5q0xgxmRd8",
+    "topic": "Hash tables",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "hashing",
+      "hash tables",
+      "hash table"
+    ]
+  },
+  {
+    "id": "N2P7w22tN9c",
+    "topic": "Graph traversal",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "graphs",
+      "graph",
+      "breadth first",
+      "depth first",
+      "bfs",
+      "dfs"
+    ]
+  },
+  {
+    "id": "tn9hxD8gx2M",
+    "topic": "Merge sort",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "merge sort",
+      "sorting",
+      "merge sorting"
+    ]
+  },
+  {
+    "id": "2joeDD5-v3s",
+    "topic": "Number systems",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "number system",
+      "number systems",
+      "numeration",
+      "digital electronics"
+    ]
+  },
+  {
+    "id": "KkA3j-gdBfw",
+    "topic": "Logic gate properties",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "logic gates",
+      "logic gate",
+      "boolean algebra"
+    ]
+  },
+  {
+    "id": "0vEvpcY8O3o",
+    "topic": "Karnaugh maps",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "k map",
+      "k maps",
+      "karnaugh"
+    ]
+  },
+  {
+    "id": "p6yPvw88BJk",
+    "topic": "Multiplexers",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "multiplexer",
+      "multiplexers",
+      "mux"
+    ]
+  },
+  {
+    "id": "wysI90Xtxvc",
+    "topic": "Binary adders",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "full adder",
+      "half adder",
+      "adders",
+      "binary arithmetic"
+    ]
+  },
+  {
+    "id": "ij2CY8PmWoM",
+    "topic": "SR flip-flops",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "flip flop",
+      "flip flops",
+      "latch",
+      "latches",
+      "sequential circuits"
+    ]
+  },
+  {
+    "id": "Mxfsl5dhsyo",
+    "topic": "Counters",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "counter",
+      "counters"
+    ]
+  },
+  {
+    "id": "NjMX4hohyRI",
+    "topic": "Shift registers",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "shift register",
+      "shift registers",
+      "siso",
+      "sipo"
+    ]
+  },
+  {
+    "id": "zwovvWfkuSg",
+    "topic": "Memory hierarchy",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "memory",
+      "ram",
+      "rom",
+      "memory hierarchy"
+    ]
+  },
+  {
+    "id": "h0CGtr4SC9s",
+    "topic": "Analogue-to-digital conversion",
+    "channel": "ALL ABOUT ELECTRONICS",
+    "language": "English",
+    "aliases": [
+      "adc",
+      "converters",
+      "analog to digital",
+      "data conversion"
+    ]
+  },
+  {
+    "id": "AqNKOJuapkg",
+    "topic": "Writing a proposal",
+    "language": "English",
+    "channel": "NPTEL · IIT Madras",
+    "aliases": [
+      "proposals",
+      "proposal",
+      "grant writing"
+    ]
+  },
+  {
+    "id": "ekFRWnPV6lc",
+    "topic": "Business correspondence",
+    "channel": "NPTEL · IIT Kanpur",
+    "language": "English",
+    "aliases": [
+      "letters",
+      "memos",
+      "correspondence",
+      "business letter"
+    ]
+  },
+  {
+    "id": "SCZaFD9Zv1s",
+    "topic": "D flip-flops",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "d flip flop",
+      "d flip flops"
+    ]
+  },
+  {
+    "id": "iX_jzBL1-Dk",
+    "topic": "JK flip-flops",
+    "channel": "Gate Smashers",
+    "language": "Hindi",
+    "aliases": [
+      "jk flip flop",
+      "j k flip flop"
+    ]
+  }
+]

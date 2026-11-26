@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements.txt
+!manage.py
+!learning_log/
+!learning_log/**
+!learning_logs/
+!learning_logs/**
+!users/
+!users/**
+!study_files/
+!study_files/*.pdf
+**/__pycache__/
+**/*.pyc
+**/desktop.ini
+!study_files/.gitkeep

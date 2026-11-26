@@ -1,54 +1,30 @@
-{% extends "learning_logs/base.html" %}
-
+{% extends 'learning_logs/base.html' %}
+{% block title %}My study desk | Vidya{% endblock %}
 {% block content %}
-<div class="text-center py-8">
-    <h1 class="text-4xl font-bold text-blue-600 mb-4">Track Your Learning Journey</h1>
-    <p class="text-xl text-gray-600 mb-8">Document what you're learning about any topic that interests you.</p>
-    
-    <div class="grid md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-t-4 border-blue-500">
-            <i class="fas fa-book text-4xl text-blue-500 mb-4"></i>
-            <h3 class="text-lg font-bold mb-2">Organize by Topics</h3>
-            <p class="text-gray-600">Create different topics for different areas of learning.</p>
-        </div>
-        
-        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-t-4 border-blue-500">
-            <i class="fas fa-edit text-4xl text-blue-500 mb-4"></i>
-            <h3 class="text-lg font-bold mb-2">Journal Your Progress</h3>
-            <p class="text-gray-600">Record new concepts, questions, and insights as you learn.</p>
-        </div>
-        
-        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-t-4 border-blue-500">
-            <i class="fas fa-chart-line text-4xl text-blue-500 mb-4"></i>
-            <h3 class="text-lg font-bold mb-2">Track Your Growth</h3>
-            <p class="text-gray-600">Watch your knowledge expand over time as you add entries.</p>
-        </div>
-    </div>
-    
+<header class="top"><span>Workspace / Overview</span><time>{% now "l, j F" %}</time></header>
+<section class="hero">
+  <div><h1>My study desk</h1>
     {% if user.is_authenticated %}
-    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200 inline-block">
-        <h3 class="text-lg font-bold text-blue-800 mb-2">Ready to continue learning?</h3>
-        <div class="flex flex-wrap justify-center gap-4 mt-4">
-            <a href="{% url 'learning_logs:topics' %}" class="bg-blue-500 hover:bg-blue-600 text-black py-2 px-6 rounded-md transition-colors">
-                <i class="fas fa-list-ul mr-2"></i>View Topics
-            </a>
-            <a href="{% url 'learning_logs:newTopics' %}" class="bg-blue-500 hover:bg-blue-600 text-black py-2 px-6 rounded-md transition-colors">
-                <i class="fas fa-plus-circle mr-2"></i>Add New Topic
-            </a>
-        </div>
-    </div>
+    <p>Welcome back, {{ user.first_name|default:user.username }}. What did you learn today?</p>
+    <a class="button" href="{% url 'learning_logs:compose' %}">+ Write an entry</a>
     {% else %}
-    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200 inline-block animate-pulse">
-        <h3 class="text-lg font-bold text-blue-800 mb-2">Ready to start tracking your learning?</h3>
-        <div class="flex flex-wrap justify-center gap-4 mt-4">
-            <a href="{% url 'users:login' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-md transition-colors">
-                <i class="fas fa-sign-in-alt mr-2"></i>Log In
-            </a>
-            <a href="{% url 'users:register' %}" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-md transition-colors">
-                <i class="fas fa-user-plus mr-2"></i>Register
-            </a>
-        </div>
-    </div>
+    <p>Try the class demo with Data Structures, Analog Electronics and Engineering Mathematics.</p>
+    <form class="inline-demo" action="{% url 'learning_logs:start_demo' %}" method="post">{% csrf_token %}<button>Open class demo</button></form>
+    <a href="{% url 'users:login' %}">Sign in</a> &middot; <a href="{% url 'users:register' %}">Create account</a>
     {% endif %}
+  </div><div class="books" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="library-strip"><div><h2>Semester 3 library</h2><p>Course notes and past papers for your five subjects.</p></div><div class="file-actions"><a class="read" href="{% url 'learning_logs:study_material' %}">Study Material</a><a href="{% url 'learning_logs:pyqs' %}">Browse PYQs →</a></div></section>
+<div class="cards">
+  {% include 'learning_logs/desk_card.html' with page='topics' route='learning_logs:topics' icon='&#9638;' title='Organize topics' detail='Move topics from To study to In progress or Ready to revise.' %}
+  {% include 'learning_logs/desk_card.html' with page='journal' route='learning_logs:journal' icon='&#9998;' title='Journal your progress' detail='Record what you learned and how long you studied.' %}
+  {% include 'learning_logs/desk_card.html' with page='growth' route='learning_logs:growth' icon='&#9637;' title='Track your growth' detail='Compare daily entries and study minutes over 7 or 30 days.' %}
 </div>
-{% endblock content %}
+<div class="panels">
+  <section class="panel"><div class="row"><h2>{% if user.is_authenticated %}Study activity{% else %}Class demo activity{% endif %}</h2>
+  {% if user.is_authenticated %}<a href="{% url 'learning_logs:growth' %}">View growth &rarr;</a>{% endif %}</div>
+  {% include 'learning_logs/chart.html' %}</section>
+  {% if user.is_authenticated %}<section class="panel"><div class="row"><h2>Recent entries</h2><a href="{% url 'learning_logs:journal' %}">View all &rarr;</a></div>
+  {% for e in recent %}<a class="recent" href="{% url 'learning_logs:topic' e.topic_id %}"><small>{{ e.topic }} &middot; {{ e.date_added|date:"j M" }}</small><p>{{ e.text|truncatechars:72 }}</p></a>{% empty %}<p>Your first journal entry will appear here.</p>{% endfor %}</section>{% endif %}
+</div>
+{% endblock %}

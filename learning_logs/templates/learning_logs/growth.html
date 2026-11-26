@@ -1,0 +1,30 @@
+{% extends 'learning_logs/base.html' %}
+{% block title %}Learning growth | Vidya{% endblock %}
+{% block content %}
+<header class="top">Workspace / Growth</header>
+<div class="row"><h1>Learning growth</h1><a class="button" href="{% url 'learning_logs:compose' %}">+ Write an entry</a></div>
+<div class="ranges"><a href="{% url 'learning_logs:daily_growth' %}">Day</a><a {% if days == 7 %}aria-current="true"{% endif %} href="?days=7&amp;metric={{ metric }}">7 days</a><a {% if days == 30 %}aria-current="true"{% endif %} href="?days=30&amp;metric={{ metric }}">30 days</a></div>
+<div class="stat-grid">
+  <section><span>Study minutes</span><strong>{{ total_minutes }}</strong><small>{{ minute_change|stringformat:"+d" }} vs previous {{ days }} days</small></section>
+  <section><span>Journal entries</span><strong>{{ period_total }}</strong><small>{{ entry_change|stringformat:"+d" }} vs previous {{ days }} days</small></section>
+  <section><span>Active days</span><strong>{{ active_days }}<i> / {{ days }}</i></strong><small>Days with a journal entry</small></section>
+</div>
+<div class="panels">
+  <section class="panel"><h2>Study activity</h2><div class="ranges" aria-label="Graph metric"><a href="?days={{ days }}&amp;metric=entries" {% if metric == 'entries' %}aria-current="true"{% endif %}>Entries</a><a href="?days={{ days }}&amp;metric=minutes" {% if metric == 'minutes' %}aria-current="true"{% endif %}>Study minutes</a></div>{% include 'learning_logs/chart.html' %}</section>
+  <section class="panel goal"><h2>Weekly study goal</h2><p>{{ today|date:"j M" }} · Last 7 days</p>
+    {% if goal %}<strong>{{ week_minutes }} <span>/ {{ goal.weekly_minutes }} min</span></strong>
+    <progress value="{{ week_minutes }}" max="{{ goal.weekly_minutes }}" aria-label="Weekly study minutes"></progress>
+    {% if week_minutes >= goal.weekly_minutes %}<p>Weekly target reached.</p>{% endif %}{% else %}<p>You logged <b>{{ week_minutes }} minutes</b>. Set a target to track your week.</p>{% endif %}
+    <form class="goal-form" method="post">{% csrf_token %}{{ goal_form.weekly_minutes.errors }}{{ goal_form.weekly_minutes.label_tag }}
+    <div>{{ goal_form.weekly_minutes }}<button>{% if goal %}Update goal{% else %}Set goal{% endif %}</button></div></form>
+  </section>
+</div>
+<div class="panels">
+<section class="panel"><h2>Semester revision</h2><p>Resources you marked completed, across all dates.</p>
+{% for s in subjects %}<div class="subject-progress"><div><a href="{% url 'learning_logs:pyqs' %}?subject={{ s.code }}">{{ s.name }}</a><b>{{ s.done }} / {{ s.total }}</b></div><progress aria-label="{{ s.code }} resources completed" max="{{ s.total }}" value="{{ s.done }}"></progress></div>{% endfor %}
+<div class="file-actions"><a href="{% url 'learning_logs:study_material' %}?status=studying">Notes in progress →</a><a href="{% url 'learning_logs:pyqs' %}?status=studying">PYQs in progress →</a></div>
+</section>
+<section class="panel"><h2>Time by topic</h2><p>{{ start|date:"j M" }} – {{ today|date:"j M" }}</p>
+{% for t in breakdown %}<div class="topic-hours"><div><a href="{% url 'learning_logs:topic' t.pk %}">{{ t }}</a><small>{{ t.total }} entr{{ t.total|pluralize:"y,ies" }}</small></div><b>{{ t.minutes|default:0 }} min</b></div>{% empty %}<p>Add a journal entry to see time spent on each topic.</p>{% endfor %}
+</section></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+.lesson-link{display:flex;align-items:center;gap:10px;border:1px solid #dce0d5;background:#f3f5ed;color:var(--ink);border-radius:8px;padding:9px 12px;margin:8px 0;line-height:1.25}
+.lesson-link:hover{background:#e8edde;text-decoration:none;border-color:#98ac92}
+.lesson-link span:nth-child(2){flex:1;min-width:0}.lesson-link strong,.lesson-link small{display:block}.lesson-link strong{font-size:14px;font-weight:600}.lesson-link small{color:var(--muted);font-size:12px;margin-top:4px}
+.play-mark{width:26px;flex:0 0 26px;height:22px;display:grid;place-items:center;color:#974729;background:#f4e2d7;border-radius:6px;font-size:10px}
+.resource .lesson-link{margin:0 15px 13px}.paper-lessons{font-size:13px;margin:0 15px 13px}
+.day-head{background:#e8eddf;padding:clamp(16px,2vw,28px);border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}
+.day-head form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.day-head small,.day-head label,.day-event time{font-size:13px;color:var(--muted)}.day-head h2{margin:5px 0}
+.day-nav{width:100%;display:flex;gap:18px}.day-nav a{font-size:14px}.day-event{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.day-event p{white-space:normal;margin:5px 0;overflow-wrap:anywhere}
+a.day-hit{position:absolute;inset:0;z-index:1;border-radius:4px}.day-hit:hover,.day-hit:focus-visible{background:rgba(90,128,91,.12)}
+@media(max-width:600px){.day-head label{width:100%}.day-event{grid-template-columns:62px minmax(0,1fr)}}

@@ -1,0 +1,36 @@
+{% extends 'learning_logs/base.html' %}
+{% load static %}
+{% block title %}{% if papers %}PYQs{% else %}Study Material{% endif %} | Vidya{% endblock %}
+{% block content %}
+<header class="top"><span>Semester 3 / {% if papers %}PYQs{% else %}Study Material{% endif %}</span><span>J.C. Bose UST, YMCA</span></header>
+<section class="shelf-hero {% if papers %}exam-hero{% endif %}">
+  <div><h1>{% if papers %}Previous year questions{% else %}Study material{% endif %}</h1>
+    <p>{% if papers %}Practise with sessional papers, end-semester papers and topic-wise questions.{% else %}Read notes and textbook chapters, or watch a lesson on the same topic.{% endif %}</p>
+  </div><div class="shelf-count"><b>{{ tab_count }}</b><span>{% if papers %}papers &amp; sets{% else %}readings{% endif %}</span></div>
+</section>
+<form class="shelf-filters" role="search">
+  <label>Search<input type="search" name="q" placeholder="Title, subject or year" value="{{ query }}"></label>
+  <label>Subject<select name="subject"><option value="">All subjects</option>{% for value,label in subjects %}<option value="{{ value }}" {% if code == value %}selected{% endif %}>{{ value }} · {{ label }}</option>{% endfor %}</select></label>
+  <label>Type<select name="kind"><option value="">All types</option>{% for value in kinds %}<option {% if kind == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+  {% if user.is_authenticated %}<label>Progress<select name="status"><option value="">All statuses</option><option value="new" {% if state == 'new' %}selected{% endif %}>Not started</option>{% for value,label in choices %}<option value="{{ value }}" {% if state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+  <button>Apply</button>
+</form>
+<div id="results" class="results-line"><span>{{ count }} resource{{ count|pluralize }}</span>{% if code or kind or query or state %}<a href="{{ request.path }}">Clear filters</a>{% endif %}</div>
+{% for group in groups %}
+<section class="collection"><header><div><small>{{ group.code }}</small><h2>{{ group.name }}</h2></div><a href="{{ group.source }}" target="_blank" rel="noopener">UniMob listing ↗</a></header>
+<div class="resource-grid">
+{% for item in group.items %}
+<article class="resource">
+  <div class="resource-main"><a class="paper-cover" href="{% url 'learning_logs:resource_view' item.key %}{% if item.start_page %}#page={{ item.start_page }}{% endif %}" target="_blank" aria-label="Open {{ item.title }} PDF"><img loading="lazy" alt="" src="{% static 'learning_logs/covers/' %}{{ item.key }}.webp"></a>
+    <div><small>{{ item.kind }}{% if item.unit %} · Unit {{ item.unit }}{% endif %}</small><h3>{{ item.title }}</h3>{% if item.source_note %}<p>{{ item.source_note }}</p>{% endif %}{% if item.book %}<p>{% if item.source %}<a href="{{ item.source }}" target="_blank" rel="noopener">{{ item.book }}</a>{% else %}{{ item.book }}{% endif %}</p>{% endif %}<p>{% if item.start_page %}PDF p. {{ item.start_page }} of {% endif %}{{ item.pages }} page{{ item.pages|pluralize }} · PDF · {{ item.size }} MB</p></div></div>
+  <div class="file-actions"><a class="read" href="{% url 'learning_logs:resource_view' item.key %}{% if item.start_page %}#page={{ item.start_page }}{% endif %}" target="_blank" rel="noopener">{% if item.start_page %}View reading{% else %}View PDF{% endif %} ↗</a><a href="{% url 'learning_logs:resource_download' item.key %}" download>{% if item.start_page %}Download book{% else %}Download{% endif %} ↓</a></div>
+  {% if item.video %}{% include 'learning_logs/lesson_link.html' with lesson=item.video only %}{% elif papers %}<a class="paper-lessons" href="{% url 'learning_logs:study_material' %}?subject={{ item.code }}">Browse lessons for {{ item.code }} →</a>{% endif %}
+  {% if user.is_authenticated %}<form class="revision-form" method="post" action="{% url 'learning_logs:set_progress' item.key %}?{{ request.GET.urlencode }}">{% csrf_token %}
+    <select aria-label="Study status for {{ item.title }}" name="status"><option value="new">Not started</option>{% for value,label in choices %}<option value="{{ value }}" {% if value == item.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button>Save</button>
+  </form>{% endif %}
+</article>{% endfor %}
+</div></section>{% empty %}
+<section class="panel empty"><h2>{% if code and not papers and not has_notes %}Papers available for this subject{% else %}No matching resources{% endif %}</h2>
+{% if code and not papers and not has_notes %}<p>UniMob lists this subject’s exam papers and topic-wise questions in PYQs.</p><a class="button" href="{% url 'learning_logs:pyqs' %}?subject={{ code }}">Browse {{ code }} PYQs</a>{% else %}<p>Try another subject, resource type or search term.</p><a href="{{ request.path }}">Show all resources</a>{% endif %}</section>
+{% endfor %}
+{% endblock %}

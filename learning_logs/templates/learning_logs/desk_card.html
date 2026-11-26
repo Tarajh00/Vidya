@@ -1,0 +1,4 @@
+{% if user.is_authenticated %}<a class="card" href="{% url route %}">{% else %}<form class="demo-card" method="post" action="{% url 'learning_logs:start_demo' %}">{% csrf_token %}<input type="hidden" name="page" value="{{ page }}"><button class="card">{% endif %}
+<span class="ico" aria-hidden="true">{{ icon }}</span><span class="arrow" aria-hidden="true">&nearr;</span>
+<span class="card-title">{{ title }}</span><span class="card-detail">{{ detail }}</span>
+{% if user.is_authenticated %}</a>{% else %}</button></form>{% endif %}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env
+.env.*
+.venv/
+desktop.ini
+/static/
+/study_files/*.pdf
+.vidya-local-key

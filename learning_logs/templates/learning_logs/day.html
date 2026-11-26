@@ -1,0 +1,15 @@
+{% extends 'learning_logs/base.html' %}
+{% block title %}Daily growth | Vidya{% endblock %}
+{% block content %}
+<header class="top">Workspace / Growth</header>
+<div class="row"><h1>Learning growth</h1><a class="button" href="{% url 'learning_logs:compose' %}">+ Write an entry</a></div>
+<div class="ranges"><a aria-current="true" href="{% url 'learning_logs:daily_growth' %}">Day</a><a href="{% url 'learning_logs:growth' %}?days=7">7 days</a><a href="{% url 'learning_logs:growth' %}?days=30">30 days</a></div>
+<section class="day-head"><div><small>Daily review</small><h2>{{ day|date:"l, j F Y" }}</h2></div>
+<form method="get"><label for="study-date">Choose a date</label><input id="study-date" name="date" type="date" value="{{ day|date:'Y-m-d' }}" min="1900-01-01" max="{{ today|date:'Y-m-d' }}" required><button>Show day</button></form>
+<div class="day-nav">{% if previous %}<a href="?date={{ previous|date:'Y-m-d' }}">← Previous day</a>{% endif %}{% if day != today %}<a href="{% url 'learning_logs:daily_growth' %}">Today</a><a href="?date={{ next|date:'Y-m-d' }}">Next day →</a>{% endif %}</div></section>
+{% if date_error %}<p role="status">{{ date_error }}</p>{% endif %}
+<div class="stat-grid"><section><span>Study minutes</span><strong>{{ minutes }}</strong></section><section><span>Journal entries</span><strong>{{ entries|length }}</strong></section><section><span>Topics journalled</span><strong>{{ topics_count }}</strong></section></div>
+<div class="panels">
+<section class="panel"><h2>Study sessions</h2>{% for e in entries %}<article class="day-event"><time>{{ e.date_added|date:"g:i A" }}</time><div><a href="{% url 'learning_logs:topic' e.topic_id %}">{{ e.topic }}</a><p>{{ e.text|linebreaksbr }}</p>{% if e.minutes != None %}<small>{{ e.minutes }} min</small>{% endif %}</div></article>{% empty %}<p>No journal entries for this day.</p>{% endfor %}</section>
+<section class="panel"><h2>Revision activity</h2>{% for event in revisions %}<article class="day-event"><time>{{ event.time|date:"g:i A" }}</time><div><b>{{ event.title }}</b><p>{{ event.code }} · {{ event.status }}</p></div></article>{% empty %}<p>No resource status changes recorded for this day.</p>{% endfor %}</section>
+</div>{% endblock %}

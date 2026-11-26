@@ -1,0 +1,77 @@
+/* Semester shelves use the same paper, evergreen and serif palette as the desk. */
+aside nav a { display: flex; align-items: center; white-space: nowrap; }
+aside nav span { flex: 0 0 28px; }
+.library-strip, .shelf-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.library-strip { padding: 18px 24px; margin-top: 18px; background: #fffefa; border: 1px solid var(--line); border-left: 4px solid #55765a; border-radius: 12px; }
+.library-strip h2, .library-strip p { margin: 0; }
+.shelf-hero { padding: clamp(22px, 4vw, 50px); background: #e5ead8; border-radius: 18px; border: 1px solid #d4ddc8; }
+.shelf-hero h1 { margin: 0 0 12px; }
+.shelf-hero p { margin: 0; max-width: 54ch; color: #40554c; }
+.exam-hero { background: #f1e6d7; border-color: #dfd2bf; }
+.shelf-count { border-left: 1px solid #879680; padding-left: 28px; min-width: 115px; }
+.shelf-count b, .stat-grid strong, .goal > strong { font: 500 42px/1.1 var(--serif); display: block; }
+.shelf-count span, .resource p, .collection header a, .goal-form label, .results-line { font-size: 13px; }
+.shelf-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin: 24px 0 12px; }
+.shelf-filters label { display: grid; gap: 4px; flex: 1 1 138px; min-width: 0; font-size: 13px; font-weight: 600; }
+.shelf-filters input, .shelf-filters select { width: 100%; font-size: 15px; font-weight: 400; min-height: 42px; }
+.shelf-filters button { color: white; background: var(--green); min-height: 42px; }
+.results-line, .collection header, .file-actions, .resource-main, .revision-form, .topic-hours, .subject-progress div, .goal-form div { display: flex; align-items: center; gap: 12px; }
+.results-line { color: var(--muted); }
+.collection { margin: 30px 0 40px; }
+.collection header { align-items: end; justify-content: space-between; border-bottom: 1px solid #b9c5b7; padding-bottom: 12px; margin-bottom: 14px; }
+.collection header small, .resource-main small { font-weight: 650; color: var(--green); font-size: 12px; }
+.collection header h2 { margin: 4px 0 0; }
+.collection header a { flex-shrink: 0; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr)); gap: 12px; }
+.resource { display: flex; flex-direction: column; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.resource-main { flex: 1; align-items: flex-start; padding: 17px 15px 12px; }
+.paper-cover { display: grid; place-items: center; flex: 0 0 61px; height: 84px; padding: 3px; background: #eceee6; border: 1px solid #cfd7c9; border-radius: 3px; }
+.paper-cover img { width: 100%; height: 100%; object-fit: contain; }
+.resource h3 { font: 500 20px/1.2 var(--serif); overflow-wrap: anywhere; margin: 3px 0 5px; }
+.resource p { margin: 2px 0; }
+.file-actions { flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+.resource .file-actions { padding: 4px 15px 14px; }
+.read { background: var(--green); color: white; padding: 6px 12px; border-radius: 6px; }
+.revision-form { padding: 9px 15px; background: #f2f4ec; border-top: 1px solid var(--line); }
+.revision-form select, .revision-form button { padding: 4px 8px; font-size: 13px; }
+.revision-form select { flex: 1; }
+.empty { margin-top: 20px; }
+.stat-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.stat-grid section { border-radius: 12px; background: #e6ecdd; padding: 20px; }
+.stat-grid section:nth-child(2) { background: #eee5d7; }
+.stat-grid section:nth-child(3) { background: #e6e7ed; }
+.stat-grid strong { margin: 6px 0; }
+.stat-grid i, .goal strong span { font: 400 17px 'Segoe UI',sans-serif; }
+.stat-grid small, .topic-hours small { display: block; color: var(--muted); }
+.goal { background: #edf1e4; }
+.goal p { margin: 10px 0 18px; }
+progress { width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; background: #dce2d5; accent-color: #476e50; }
+progress::-webkit-progress-bar { background: #dce2d5; }
+progress::-webkit-progress-value { background: #476e50; border-radius: 8px; }
+progress::-moz-progress-bar { background: #476e50; }
+.goal progress { height: 12px; margin: 12px 0; }
+.goal-form { margin-top: 18px; }
+.goal-form input { width: 105px; }
+.goal-form div { margin-top: 6px; }
+.topic-hours, .subject-progress div { justify-content: space-between; }
+.topic-hours { border-top: 1px solid var(--line); padding: 12px 0; }
+.subject-progress { margin: 14px 0; }
+.subject-progress b, .topic-hours b { white-space: nowrap; font-size: 14px; }
+@media (min-width: 721px) and (max-width: 1000px) {
+  aside nav a { padding: 9px 5px; font-size: 14px; }
+  aside nav span { flex-basis: 22px; }
+}
+@media (max-width: 720px) {
+  aside nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; }
+  aside nav a { justify-content: center; padding: 5px 2px; }
+  .library-strip { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .shelf-hero { gap: 10px; padding: 20px; }
+  .shelf-count { min-width: 0; padding-left: 12px; }
+  .shelf-count b { font-size: 32px; }
+  .shelf-count span { display: block; font-size: 12px; }
+  .collection header { align-items: start; }
+  .stat-grid { gap: 6px; }
+  .stat-grid section { padding: 12px 8px; }
+  .stat-grid span, .stat-grid small { font-size: 12px; }
+  .stat-grid strong { font-size: 29px; }
+}
